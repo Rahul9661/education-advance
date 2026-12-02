@@ -1,0 +1,23 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root{--bg:#F3F5FA;--surface:#FFFFFF;--text:#0F1E3A;--muted:#5B6783;--line:#DFE5F0;--btn-bg:#0F1E3A;--btn-fg:#FFFFFF;--gold:#F2A93B}
+.dark{--bg:#0A1426;--surface:#111E36;--text:#E8EDF7;--muted:#9AA8C4;--line:#213253;--btn-bg:#F2A93B;--btn-fg:#0A1426}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold);color:#0F1E3A}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,.font-display{font-family:var(--font-display),Georgia,serif;letter-spacing:-.02em}
+@layer components{
+ .surface{background:var(--surface);border-color:var(--line)}
+ .muted{color:var(--muted)}
+ .btn{@apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:shadow-lift disabled:opacity-50;background:var(--btn-bg);color:var(--btn-fg)}
+ .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+ .btn-gold{background:var(--gold);color:#0F1E3A}
+ .card{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.25rem}
+ .input{@apply w-full rounded-xl px-3.5 py-2.5 text-sm;background:var(--surface);border:1px solid var(--line);color:var(--text)}
+ .input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(242,169,59,.25)}
+ .paper{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+ .wrap{@apply mx-auto max-w-6xl px-6}
+ .chip{@apply inline-flex items-center rounded-full px-3.5 py-1.5 text-sm transition;border:1px solid var(--line);background:var(--surface)}
+ .chip:hover,.chip[data-on="1"]{background:var(--btn-bg);color:var(--btn-fg);border-color:transparent}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
